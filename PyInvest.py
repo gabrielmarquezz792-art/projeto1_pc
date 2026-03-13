@@ -9,11 +9,11 @@ locale.setlocale(locale.LC_ALL, "pt_BR.UTF-8")
 # ENTRADAS
 capital = float(input("Capital inicial: "))
 aporte = float(input("Aporte mensal: "))
-meses = int(input("Prazo (meses): "))
-cdi_anual = float(input("CDI anual (%): ")) / 100
-perc_cdb = float(input("Percentual do CDI - CDB (%): ")) / 100
-perc_lci = float(input("Percentual do CDI - LCI (%): ")) / 100
-taxa_fii = float(input("Rentabilidade base do FII (%): ")) / 100
+meses = float(input("Prazo (meses): "))
+cdi_anual = float(input("CDI anual (%): "))/ 100
+perc_cdb = float(input("Percentual do CDI - CDB (%): "))/ 100
+perc_lci = float(input("Percentual do CDI - LCI/LCA (%): "))/100
+taxa_fii = float(input("Rentabilidade base do FII (%): "))/100
 meta = float(input("Meta financeira (R$): "))
 
 # CDI mensal
@@ -37,27 +37,25 @@ taxa_poupanca = 0.005
 montante_poupanca = (capital * math.pow((1 + taxa_poupanca), meses)) + (aporte * meses)
 
 # FII
-fii1 = random.uniform(-0.03, 0.03)
-fii2 = random.uniform(-0.03, 0.03)
-fii3 = random.uniform(-0.03, 0.03)
-fii4 = random.uniform(-0.03, 0.03)
-fii5 = random.uniform(-0.03, 0.03)
+valor_base_fii = (capital * math.pow((1 + taxa_fii),meses) + aporte * ((math.pow((1 + taxa_fii),meses) - 1) / taxa_fii))
 
-fii_taxa1 = taxa_fii * fii1
-fii_taxa2 = taxa_fii * fii2
-fii_taxa3 = taxa_fii * fii3
-fii_taxa4 = taxa_fii * fii4
-fii_taxa5 = taxa_fii * fii5
+variacao1 = random.uniform(-0.03, 0.03)
+variacao2 = random.uniform(-0.03, 0.03)
+variacao3 = random.uniform(-0.03, 0.03)
+variacao4 = random.uniform(-0.03, 0.03)
+variacao5 = random.uniform(-0.03, 0.03)
 
-fii_m1 = (capital * math.pow((1 + fii_taxa1), meses)) + (aporte * meses)
-fii_m2 = (capital * math.pow((1 + fii_taxa2), meses)) + (aporte * meses)
-fii_m3 = (capital * math.pow((1 + fii_taxa3), meses)) + (aporte * meses)
-fii_m4 = (capital * math.pow((1 + fii_taxa4), meses)) + (aporte * meses)
-fii_m5 = (capital * math.pow((1 + fii_taxa5), meses)) + (aporte * meses)
+fii1 = valor_base_fii * (1 + variacao1)
+fii2 = valor_base_fii * (1 + variacao2)
+fii3 = valor_base_fii * (1 + variacao3)
+fii4 = valor_base_fii * (1 + variacao4)
+fii5 = valor_base_fii * (1 + variacao5)
 
-media_fii = statistics.mean( (fii_m1, fii_m2, fii_m3, fii_m4, fii_m5) )
-mediana_fii = statistics.median( (fii_m1, fii_m2, fii_m3, fii_m4, fii_m5) )
-desvio_fii = statistics.stdev( (fii_m1, fii_m2, fii_m3, fii_m4, fii_m5) )
+valores_fii = ( (fii1, fii2, fii3, fii4, fii5) )
+
+media_fii = statistics.mean(valores_fii)
+mediana_fii = statistics.median(valores_fii)
+desvio_fii = statistics.stdev(valores_fii)
 
 # DATAS
 data_simulacao = datetime.date.today()
@@ -100,5 +98,5 @@ print("\n---ESTATÍSTICAS DO FII---")
 print(f"Mediana: {locale.currency(mediana_fii, grouping=True)}")
 print(f"Desvio padrão: {locale.currency(desvio_fii, grouping=True)}")
 
-print(f"Meta atingida: {meta_atingida}")
-print("\n=====================================")
+print(f"\nMeta atingida: {meta_atingida}")
+print("=====================================")
